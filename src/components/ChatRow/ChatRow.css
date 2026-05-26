@@ -1,0 +1,42 @@
+/* src/components/common/ChatRow/ChatRow.css */
+
+.wp-chat-row-component {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: white;
+  border: 1px solid #eadfd8;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.wp-chat-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 36%, #b06b45 0 22%, transparent 23%),
+    linear-gradient(135deg, #26323a, #e6c9ad);
+}
+
+.wp-chat-info {
+  flex: 1;
+}
+
+.wp-chat-info h4 {
+  font-size: 13px;
+  margin-bottom: 4px;
+  color: #171412;
+}
+
+.wp-chat-info p {
+  color: #7f7872;
+  font-size: 12px;
+}
+
+.wp-online-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #2fd449;
+}

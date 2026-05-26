@@ -1,0 +1,47 @@
+/* src/components/common/CategoryCard/CategoryCard.css */
+
+.wp-category-card {
+  min-height: 112px;
+
+  border-radius: 24px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,.95),
+      rgba(248,244,241,.92)
+    );
+
+  border: 1px solid rgba(255,255,255,.7);
+
+  backdrop-filter: blur(12px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  padding: 18px;
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,.04),
+    inset 0 1px 1px rgba(255,255,255,.8);
+
+  transition: .25s ease;
+}
+
+.wp-category-card:hover {
+  transform: translateY(-4px);
+}
+
+.wp-category-card span {
+  font-size: 32px;
+}
+
+.wp-category-card p {
+  font-size: 12px;
+  font-weight: 700;
+  color: #171412;
+}

@@ -1,0 +1,147 @@
+/* src/pages/client/PlannerList/PlannerList.css */
+
+.planner-container {
+  min-height: calc(100vh - 200px);
+  padding: 20px 16px 100px 16px;
+  background: var(--bg-secondary);
+}
+
+.planner-header {
+  margin-bottom: 24px;
+}
+
+.planner-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-h);
+  margin-bottom: 8px;
+}
+
+.planner-subtitle {
+  font-size: 13px;
+  color: var(--text-light);
+}
+
+.planner-actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.planner-btn {
+  flex: 1;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.planner-btn-primary {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+  color: white;
+}
+
+.planner-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(232, 146, 110, 0.3);
+}
+
+.planner-btn-secondary {
+  background: var(--bg-primary);
+  border: 1.5px solid var(--border);
+  color: var(--text-h);
+}
+
+.planner-events {
+  display: grid;
+  gap: 16px;
+}
+
+.planner-event-card {
+  background: var(--bg-primary);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  padding: 16px;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.2s ease;
+}
+
+.planner-event-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.planner-event-card:active {
+  transform: scale(0.98);
+}
+
+.planner-event-icon {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.planner-event-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-h);
+  margin-bottom: 8px;
+}
+
+.planner-event-stats {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.planner-event-progress {
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.planner-event-cost {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.planner-event-bar {
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.planner-event-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--primary) 100%);
+  transition: width 0.3s ease;
+}
+
+.planner-empty {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.planner-empty-icon {
+  font-size: 60px;
+  margin-bottom: 16px;
+}
+
+.planner-empty-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-h);
+  margin-bottom: 8px;
+}
+
+.planner-empty-text {
+  font-size: 14px;
+  color: var(--text-light);
+}

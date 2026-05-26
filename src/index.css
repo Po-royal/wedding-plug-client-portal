@@ -1,0 +1,495 @@
+:root {
+  /* Primary Colors */
+  --primary: #C5916B;
+  --primary-dark: #B37D52;
+  --primary-light: #D4A27D;
+  
+  /* Secondary Colors */
+  --secondary: #4A8B7E;
+  --secondary-light: #5FA08F;
+  
+  /* Text Colors */
+  --text: #5C5C5C;
+  --text-h: #2C2C2C;
+  --text-light: #999999;
+  --text-white: #FFFFFF;
+  
+  /* Background */
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F8F6F4;
+  --bg-tertiary: #F0EEE9;
+  
+  /* Borders & Dividers */
+  --border: #E5E0D8;
+  --border-light: #F0EEE9;
+  
+  /* Other */
+  --accent: #E8926E;
+  --accent-bg: rgba(232, 146, 110, 0.1);
+  --accent-border: rgba(232, 146, 110, 0.5);
+  --shadow: rgba(0, 0, 0, 0.08) 0 4px 12px;
+  --shadow-lg: rgba(0, 0, 0, 0.12) 0 8px 24px;
+
+  --sans: 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', sans-serif;
+  --heading: 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 16px/1.5 var(--sans);
+  letter-spacing: 0.3px;
+  color-scheme: light;
+  color: var(--text);
+  background: var(--bg-primary);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 15px;
+  }
+  @media (max-width: 768px) {
+    font-size: 14px;
+  }
+  @media (max-width: 480px) {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #D0D0D0;
+    --text-h: #FFFFFF;
+    --bg-primary: #1A1A1A;
+    --bg-secondary: #252525;
+    --bg-tertiary: #2F2F2F;
+    --border: #404040;
+    --border-light: #2F2F2F;
+    --accent: #E8926E;
+    --accent-bg: rgba(232, 146, 110, 0.15);
+    --accent-border: rgba(232, 146, 110, 0.5);
+    --shadow: rgba(0, 0, 0, 0.4) 0 10px 15px -3px;
+  }
+}
+
+#root {
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: left;
+  background-color: var(--bg-secondary);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--heading);
+  font-weight: 600;
+  color: var(--text-h);
+  margin: 0;
+}
+
+h1 {
+  font-size: 32px;
+  letter-spacing: -0.5px;
+  @media (max-width: 768px) {
+    font-size: 28px;
+  }
+}
+
+h2 {
+  font-size: 24px;
+  letter-spacing: -0.3px;
+  @media (max-width: 768px) {
+    font-size: 20px;
+  }
+}
+
+h3 {
+  font-size: 18px;
+  letter-spacing: -0.2px;
+}
+
+p {
+  margin: 0;
+  color: var(--text);
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--primary-dark);
+}
+
+code,
+.counter {
+  font-family: var(--mono);
+  display: inline-flex;
+  border-radius: 4px;
+  color: var(--text-h);
+}
+
+code {
+  font-size: 15px;
+  line-height: 135%;
+  padding: 4px 8px;
+  background: var(--accent-bg);
+}
+
+
+
+
+
+/* Structural design rules for the splash layout wrapper */
+.splash-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #F5F4F2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  opacity: 1;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.splash-container.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.splash-logo-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  animation: splash-scale-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.splash-logo {
+  width: 200px;
+  height: 200px;
+}
+
+.splash-title {
+  color: #ffffff;
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+@keyframes splash-scale-up {
+  from {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+
+/* Navigation container layouts */
+.navbar {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #F6F6F3;
+  border-bottom: 1px solid #EDE7E1;
+  box-sizing: border-box;
+  z-index: 100;
+}
+
+.navbar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.navbar-logo-icon {
+  width: 24px;
+  height: 24px;
+  color: #f43f5e;
+}
+
+.navbar-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #f43f5e;
+  letter-spacing: -0.025em;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-item {
+  color: #4b5563;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav-item:hover {
+  color: #f43f5e;
+}
+
+.dashboard-link {
+  color: #111827;
+  font-weight: 600;
+}
+
+.nav-btn-signout {
+  background: none;
+  border: none;
+  color: #ef4444;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0;
+  transition: opacity 0.2s ease;
+}
+
+.nav-btn-signout:hover {
+  opacity: 0.8;
+}
+
+.nav-btn-signin-wrapper {
+  text-decoration: none;
+}
+
+.nav-btn-signin {
+  padding: 8px 16px;
+  font-size: 0.9rem;
+}
+
+
+
+
+/* ==========================================================================
+   Mobile Header Navigation (Wedding Plug Layout)
+   ========================================================================== */
+
+.mobile-navbar {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  box-sizing: border-box;
+  z-index: 100;
+}
+
+.mobile-navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  height: 56px;
+  box-sizing: border-box;
+}
+
+.mobile-navbar-brand {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+}
+
+.mobile-navbar-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #f43f5e;
+  letter-spacing: -0.025em;
+}
+
+.mobile-navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.mobile-nav-item {
+  color: #4b5563;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color 0.15s ease-in-out;
+}
+
+.mobile-nav-item:hover,
+.mobile-nav-item:active {
+  color: #f43f5e;
+}
+
+.mobile-navbar-links .dashboard-link {
+  color: #111827;
+  font-weight: 600;
+  max-width: 140px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mobile-nav-btn-signout {
+  background: none;
+  border: none;
+  color: #ef4444;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 4px 0;
+  transition: opacity 0.15s ease-in-out;
+}
+
+.mobile-nav-btn-signout:active {
+  opacity: 0.6;
+}
+
+.mobile-nav-btn-signin-wrapper {
+  text-decoration: none;
+}
+
+.mobile-nav-btn-signin {
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+/* --- Visibility Breakpoint Controls --- */
+
+/* Ensures the dedicated mobile header layout collapses gracefully onto wider viewports */
+@media (min-width: 768px) {
+  .mobile-navbar {
+    display: none !important;
+  }
+}
+
+
+
+
+/* Mobile-first sticky bottom menu configuration */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 64px;
+  background-color: #ffffff;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 999;
+  box-sizing: border-box;
+  padding-bottom: env(safe-area-inset-bottom); /* Handles mobile screen hardware notches seamlessly */
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  height: 100%;
+  text-decoration: none;
+  color: #333333;
+  transition: color 0.15s ease-in-out;
+  gap: 4px;
+}
+
+.bottom-nav-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.bottom-nav-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* Active navigation layout tracking colors */
+.bottom-nav-item.active {
+  color: #C97A5A;
+}
+
+/* Desktop override logic block */
+@media (min-width: 768px) {
+  .bottom-nav {
+    display: none !important;
+  }
+}
+
+
+/* Base Layout Configurations */
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f9fafb;
+}
+
+.main-content {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  box-sizing: border-box;
+}
+
+/* --- Responsive Visibility Overrides --- */
+
+/* 1. Desktop & Tablet Behaviors (768px and wider) */
+@media (min-width: 768px) {
+  /* Keep the standard desktop layout padding intact */
+  .main-content {
+    padding-bottom: 40px; 
+  }
+}
+
+/* 2. Mobile Smartphone Screen Behaviors (up to 767px wide) */
+@media (max-width: 767px) {
+  /* Hide the top desktop navbar entirely on small phones to save vertical real estate */
+  .navbar {
+    display: none !important;
+  }
+
+  /* Add critical bottom margin so content scrolls cleanly past the fixed bottom bar */
+  .main-content {
+    padding: 0px 0px;
+    padding-bottom: 0px; /* Offset to prevent bottom menu overlaps */
+  }
+}

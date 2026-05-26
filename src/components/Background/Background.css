@@ -1,0 +1,112 @@
+/* src/components/common/Background/Background.css */
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.wp-auth-bg {
+  position: relative;
+
+  width: 100%;
+  height: 100vh;
+
+  overflow: hidden;
+
+  background: #ede7e1;
+}
+
+/* FIXED BACKGROUND IMAGE */
+
+.wp-auth-bg-image {
+  position: fixed;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  z-index: 1;
+
+  pointer-events: none;
+
+  filter:
+    saturate(.9)
+    contrast(.92)
+    brightness(.88);
+
+  transform: scale(1.03);
+}
+
+/* FIXED OVERLAY */
+
+.wp-auth-overlay {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 2;
+
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(188, 196, 186, 0.76) 0%,
+      rgba(237, 231, 225, 0.68) 100%
+    );
+
+  backdrop-filter: blur(1px);
+}
+
+/* PREMIUM LIGHT EFFECT */
+
+.wp-auth-bg::after {
+  content: "";
+
+  position: fixed;
+
+  top: -140px;
+  right: -120px;
+
+  width: 420px;
+  height: 420px;
+
+  border-radius: 50%;
+
+  z-index: 2;
+
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(255,255,255,.42),
+      transparent 70%
+    );
+}
+
+/* CONTENT */
+
+.wp-auth-content {
+  position: relative;
+
+  z-index: 3;
+
+  width: 100%;
+  height: 100vh;
+
+  padding: 28px;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+}

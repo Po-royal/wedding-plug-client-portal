@@ -1,0 +1,144 @@
+/* src/pages/client/VendorList/VendorList.css */
+
+.vendor-list-container {
+  min-height: calc(100vh - 200px);
+  padding: 20px 16px 100px 16px;
+  background: var(--bg-secondary);
+}
+
+.vendor-list-header {
+  margin-bottom: 24px;
+}
+
+.vendor-list-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-h);
+  margin-bottom: 8px;
+}
+
+.vendor-filter-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.vendor-filter-btn {
+  padding: 8px 16px;
+  background: var(--bg-primary);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.vendor-filter-btn.active {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+  color: white;
+  border-color: transparent;
+}
+
+.vendor-filter-btn:hover:not(.active) {
+  border-color: var(--primary);
+}
+
+.vendor-list {
+  display: grid;
+  gap: 16px;
+}
+
+.vendor-card {
+  background: var(--bg-primary);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.vendor-card:active {
+  transform: scale(0.98);
+}
+
+.vendor-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.vendor-card-image {
+  width: 100%;
+  height: 150px;
+  background: linear-gradient(135deg, var(--accent-bg) 0%, var(--bg-tertiary) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+}
+
+.vendor-card-content {
+  padding: 14px;
+}
+
+.vendor-card-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-h);
+  margin-bottom: 4px;
+}
+
+.vendor-card-category {
+  font-size: 12px;
+  color: var(--text-light);
+  margin-bottom: 8px;
+}
+
+.vendor-card-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.vendor-card-stars {
+  color: var(--accent);
+}
+
+.vendor-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.vendor-card-price {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.vendor-card-btn {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.vendor-card-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(232, 146, 110, 0.3);
+}

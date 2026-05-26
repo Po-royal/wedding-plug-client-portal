@@ -1,0 +1,10 @@
+/* src/layouts/MainLayout.css */
+
+.wp-main-layout {
+  min-height: 100vh;
+  background: #fbfaf8;
+}
+
+.wp-main-content {
+  padding-bottom: 80px;
+}

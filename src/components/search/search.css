@@ -1,0 +1,12 @@
+/* src/components/common/SearchBar/SearchBar.css */
+
+.wp-search-bar {
+  width: 100%;
+  height: 46px;
+  border-radius: 12px;
+  border: 1px solid #eadfd8;
+  background: white;
+  padding: 0 14px;
+  outline: none;
+  font-size: 13px;
+}
